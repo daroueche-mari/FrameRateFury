@@ -12,7 +12,6 @@ public class UINavigationLink : MonoBehaviour
     public GameObject LoadSaveBoard;
     public GameObject PauseBox;
     public GameObject EndGamePanel;
-
     public GameObject GamePanel;
     public TextMeshProUGUI IndicatorTxt;
     public TextMeshProUGUI TitleTxt;
@@ -42,6 +41,10 @@ public class UINavigationLink : MonoBehaviour
     public TMP_InputField InputNewGameTwo;
     public TextMeshProUGUI NamePlayerInGame;
     public GameObject SaveManager;
+    public TextMeshProUGUI NameSaveOne;
+    public TextMeshProUGUI NameSaveTwo;
+    public TextMeshProUGUI PlayerNameInGame;
+
 
     //----------------------------------------------------------------------------
 
@@ -67,9 +70,19 @@ public class UINavigationLink : MonoBehaviour
     public void LaunchNewGameOneAction()
     
     {
-        if(InputNewGameOne.text != null)
+        if (string.IsNullOrWhiteSpace(InputNewGameOne.text))
+        {
+            Debug.LogWarning("Veuillez entrer le nom de votre joueur avant de continuer !");
+            return;
+        } else if (InputNewGameOne.text == MyCharacter.mylistChar[1].Name)
+        {
+            Debug.LogWarning("Veuillez choisir un autre nom");
+            return;
+        } else
         {
             MyCharacter.mylistChar[0].Name = InputNewGameOne.text;
+            PlayerNameInGame.text = MyCharacter.mylistChar[0].Name;
+
         }
         NewGameBox.SetActive(false);
         MainMenuPanel.SetActive(false);
@@ -81,10 +94,21 @@ public class UINavigationLink : MonoBehaviour
 
     public void LaunchNewGameTwoAction()
     {
-        if (InputNewGameTwo.text != null)
+        if (string.IsNullOrWhiteSpace(InputNewGameTwo.text))
+        {
+            Debug.LogWarning("Veuillez entrer le nom de votre joueur avant de continuer !");
+            return;
+        } else if(InputNewGameTwo.text == MyCharacter.mylistChar[0].Name)
+        {
+            Debug.LogWarning("Veuillez choisir un autre nom");
+            return;
+        }
+        else
         {
             MyCharacter.mylistChar[1].Name = InputNewGameTwo.text;
+            PlayerNameInGame.text = MyCharacter.mylistChar[1].Name;
         }
+
         NewGameBox.SetActive(false);
         MainMenuPanel.SetActive(false);
         PreGameManager.SetActive(false);
@@ -99,6 +123,8 @@ public class UINavigationLink : MonoBehaviour
     {
         if(!LoadSaveBoard.activeInHierarchy && MainMenuPanel.activeInHierarchy)
         {
+            NameSaveOne.text = MyCharacter.mylistChar[0].Name;
+            NameSaveTwo.text = MyCharacter.mylistChar[1].Name;
             LoadSaveBoard.SetActive(true);
         }
         
@@ -116,6 +142,7 @@ public class UINavigationLink : MonoBehaviour
         SaveManager.SetActive(false);
         SaveManager.SetActive(true);
         SaveManagement.LoadGame("1");
+        PlayerNameInGame.text = MyCharacter.mylistChar[0].Name;
         LoadSaveBoard.SetActive(false);
         MainMenuPanel.SetActive(false);
         PreGameManager.SetActive(false);
@@ -130,6 +157,7 @@ public class UINavigationLink : MonoBehaviour
         SaveManager.SetActive(false);
         SaveManager.SetActive(true);
         SaveManagement.LoadGame("2");
+        PlayerNameInGame.text = MyCharacter.mylistChar[1].Name;
         LoadSaveBoard.SetActive(false);
         MainMenuPanel.SetActive(false);
         PreGameManager.SetActive(false);

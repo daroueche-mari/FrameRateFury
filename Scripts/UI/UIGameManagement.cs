@@ -14,7 +14,6 @@ public class UIGameManagement : MonoBehaviour
         ValueWave.text = "VAGUE : " + 1.ToString();
         ValueScore.text = "SCORE : " + 0.ToString();
         ValueEnemy.text = "ENEMY : " + 0.ToString();
-        PlayerNameTxt.text = MyCharacter.mylistChar[0].Name;
     }
 
 
