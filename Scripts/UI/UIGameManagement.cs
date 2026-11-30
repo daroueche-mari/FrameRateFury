@@ -12,7 +12,6 @@ public class UIGameManagement : MonoBehaviour
     private void OnEnable()
     {
         ValueWave.text = "VAGUE : " + 1.ToString();
-        ValueScore.text = "SCORE : " + 0.ToString();
         ValueEnemy.text = "ENEMY : " + 0.ToString();
     }
 
@@ -30,6 +29,13 @@ public class UIGameManagement : MonoBehaviour
         {
             int fps = (int)(1.0f / Time.unscaledDeltaTime);
             ValueFps.text = "FPS : " + fps.ToString();
+        }
+        if (MyCharacter.mylistChar[0].Name == PlayerNameTxt.text)
+        {
+            MyCharacter.mylistChar[0].Score += 10;
+        } else if (MyCharacter.mylistChar[1].Name == PlayerNameTxt.text)
+        {
+            MyCharacter.mylistChar[1].Score += 10;
         }
     }
 }

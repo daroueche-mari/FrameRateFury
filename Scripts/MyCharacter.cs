@@ -15,7 +15,7 @@ public class MyCharacter
 
     public static List<MyCharacter> mylistChar = new List<MyCharacter>
     {
-        new MyCharacter("PlayerOne", 0),
+        new MyCharacter("PlayerOne", 1),
         new MyCharacter("PlayerTwo", 0)
     };
 
