@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98408470f6e60854db0852df6e82387f, type: 3}
+  m_Name: Chasseur
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 8792547665520981352, guid: 30c41b409e3d7994887d4fe6f5dbfc4e, type: 3}
+  maxHealth: 1
+  scoreValue: 10
+  radius: 0.4
+  isBoss: 0
+  movement: 0
+  speed: 4
+  zigZagAmplitude: 1.5
+  zigZagFrequency: 2
+  stopDistanceFromTop: 2.5
+  stopDuration: 3
+  pattern: {fileID: 11400000, guid: 667d13f9d8bfa704b99b68bf3a7de0c0, type: 2}
+  advancedPattern: {fileID: 0}
+  advancedFromWave: 5
+  projectile: {fileID: 11400000, guid: 4634ad94d8f287b47b76045510f5ddbb, type: 2}
+  fireInterval: 1.5
+  aimAtPlayer: 1
