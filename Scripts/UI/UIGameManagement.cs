@@ -25,17 +25,32 @@ public class UIGameManagement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
+        ShowFpsUI();
+        ShowScoreUI();
+    }
+
+    public void ShowFpsUI()
+    {
         if (Time.unscaledDeltaTime > 0f)
         {
             int fps = (int)(1.0f / Time.unscaledDeltaTime);
             ValueFps.text = "FPS : " + fps.ToString();
         }
+    }
+
+    public void ShowScoreUI()
+    {
         if (MyCharacter.mylistChar[0].Name == PlayerNameTxt.text)
         {
-            MyCharacter.mylistChar[0].Score += 10;
-        } else if (MyCharacter.mylistChar[1].Name == PlayerNameTxt.text)
-        {
-            MyCharacter.mylistChar[1].Score += 10;
+            MyCharacter.mylistChar[0].Score += 1;
+            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[0].Score.ToString();
         }
+        else if (MyCharacter.mylistChar[1].Name == PlayerNameTxt.text)
+        {
+          
+            MyCharacter.mylistChar[1].Score += 1;
+            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[1].Score.ToString();
+        } 
     }
 }
