@@ -13,8 +13,10 @@ public class UIGameManagement : MonoBehaviour
     {
         ValueWave.text = "VAGUE : " + 1.ToString();
         ValueEnemy.text = "ENEMY : " + 0.ToString();
+        int retreatone = MyCharacter.mylistChar[0].Score - MyCharacter.mylistChar[0].Score;
+    int retreattwo = MyCharacter.mylistChar[1].Score - MyCharacter.mylistChar[1].Score;
     }
-
+  
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +40,7 @@ public class UIGameManagement : MonoBehaviour
             ValueFps.text = "FPS : " + fps.ToString();
         }
     }
-
+    
     public void ShowScoreUI()
     {
         if (MyCharacter.mylistChar[0].Name == PlayerNameTxt.text)
