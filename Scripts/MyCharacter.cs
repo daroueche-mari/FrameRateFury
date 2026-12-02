@@ -7,16 +7,17 @@ public class MyCharacter
 {
     public string Name {  get; set; }
     public int Score { get; set; }
+    public int StatScore {  get; set; }
 
 
-    public MyCharacter(string name, int score) {  Name = name; Score = score; }
+    public MyCharacter(string name, int score, int statScore) {  Name = name; Score = score; StatScore = statScore; }
 
 
 
     public static List<MyCharacter> mylistChar = new List<MyCharacter>
     {
-        new MyCharacter("PlayerOne", 1),
-        new MyCharacter("PlayerTwo", 0)
+        new MyCharacter("PlayerOne", 0, 0),
+        new MyCharacter("PlayerTwo", 0, 0)
     };
 
 

@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-
+using System.Threading.Tasks;
 public class UIGameManagement : MonoBehaviour
 {
     public TextMeshProUGUI ValueFps;
@@ -13,10 +13,8 @@ public class UIGameManagement : MonoBehaviour
     {
         ValueWave.text = "VAGUE : " + 1.ToString();
         ValueEnemy.text = "ENEMY : " + 0.ToString();
-        int retreatone = MyCharacter.mylistChar[0].Score - MyCharacter.mylistChar[0].Score;
-    int retreattwo = MyCharacter.mylistChar[1].Score - MyCharacter.mylistChar[1].Score;
     }
-  
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,18 +39,19 @@ public class UIGameManagement : MonoBehaviour
         }
     }
     
-    public void ShowScoreUI()
+    public async void ShowScoreUI()
     {
         if (MyCharacter.mylistChar[0].Name == PlayerNameTxt.text)
         {
-            MyCharacter.mylistChar[0].Score += 1;
-            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[0].Score.ToString();
+            MyCharacter.mylistChar[0].StatScore++;
+            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[0].StatScore.ToString();
+            await Task.Delay(1800);
         }
         else if (MyCharacter.mylistChar[1].Name == PlayerNameTxt.text)
         {
-          
-            MyCharacter.mylistChar[1].Score += 1;
-            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[1].Score.ToString();
-        } 
+            MyCharacter.mylistChar[1].StatScore++;
+            ValueScore.text = "SCORE : " + MyCharacter.mylistChar[1].StatScore.ToString();
+            await Task.Delay(1800);
+        }
     }
 }

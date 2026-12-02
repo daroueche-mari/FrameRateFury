@@ -75,29 +75,30 @@ public class UINavigationLink : MonoBehaviour
     }
 
     public void LaunchNewGameOneAction()
-    
+
     {
         if (string.IsNullOrWhiteSpace(InputNewGameOne.text))
         {
             Debug.LogWarning("Veuillez entrer le nom de votre joueur avant de continuer !");
             return;
-        } else if (InputNewGameOne.text == MyCharacter.mylistChar[1].Name)
+        }
+        else if (InputNewGameOne.text == MyCharacter.mylistChar[1].Name)
         {
             Debug.LogWarning("Veuillez choisir un autre nom");
             return;
-        } else
+        }
+        else
         {
             MyCharacter.mylistChar[0].Name = InputNewGameOne.text;
             PlayerNameInGame.text = MyCharacter.mylistChar[0].Name;
-            PlayerScoreInGame.text = "SCORE : " + MyCharacter.mylistChar[0].Score.ToString();
-
+            MyCharacter.mylistChar[0].StatScore = 0;
+            NewGameBox.SetActive(false);
+            MainMenuPanel.SetActive(false);
+            PreGameManager.SetActive(false);
+            PreGameManager.SetActive(true);
+            BgSpace.SetActive(true);
+            PreGamePanel.SetActive(true);
         }
-        NewGameBox.SetActive(false);
-        MainMenuPanel.SetActive(false);
-        PreGameManager.SetActive(false);
-        PreGameManager.SetActive(true);
-        BgSpace.SetActive(true);
-        PreGamePanel.SetActive(true);
     }
 
     public void LaunchNewGameTwoAction()
@@ -106,7 +107,8 @@ public class UINavigationLink : MonoBehaviour
         {
             Debug.LogWarning("Veuillez entrer le nom de votre joueur avant de continuer !");
             return;
-        } else if(InputNewGameTwo.text == MyCharacter.mylistChar[0].Name)
+        }
+        else if (InputNewGameTwo.text == MyCharacter.mylistChar[0].Name)
         {
             Debug.LogWarning("Veuillez choisir un autre nom");
             return;
@@ -115,28 +117,27 @@ public class UINavigationLink : MonoBehaviour
         {
             MyCharacter.mylistChar[1].Name = InputNewGameTwo.text;
             PlayerNameInGame.text = MyCharacter.mylistChar[1].Name;
-            PlayerScoreInGame.text = "SCORE : " + MyCharacter.mylistChar[1].Score.ToString();
+            MyCharacter.mylistChar[1].StatScore = 0;
+            NewGameBox.SetActive(false);
+            MainMenuPanel.SetActive(false);
+            PreGameManager.SetActive(false);
+            PreGameManager.SetActive(true);
+            BgSpace.SetActive(true);
+            PreGamePanel.SetActive(true);
         }
-
-        NewGameBox.SetActive(false);
-        MainMenuPanel.SetActive(false);
-        PreGameManager.SetActive(false);
-        PreGameManager.SetActive(true);
-        BgSpace.SetActive(true);
-        PreGamePanel.SetActive(true);
     }
 
     //----------------------------------------------------------------------------
 
     public void LoadBtnAction()
     {
-        if(!LoadSaveBoard.activeInHierarchy && MainMenuPanel.activeInHierarchy)
+        if (!LoadSaveBoard.activeInHierarchy && MainMenuPanel.activeInHierarchy)
         {
             NameSaveOne.text = MyCharacter.mylistChar[0].Name;
             NameSaveTwo.text = MyCharacter.mylistChar[1].Name;
             LoadSaveBoard.SetActive(true);
         }
-        
+
     }
     public void CloseLoadGameBtnAction()
     {
@@ -152,7 +153,6 @@ public class UINavigationLink : MonoBehaviour
         SaveManager.SetActive(true);
         SaveManagement.LoadGame("1");
         PlayerNameInGame.text = MyCharacter.mylistChar[0].Name;
-        PlayerScoreInGame.text = "SCORE : " + MyCharacter.mylistChar[0].Score.ToString();
         LoadSaveBoard.SetActive(false);
         MainMenuPanel.SetActive(false);
         PreGameManager.SetActive(false);
@@ -168,7 +168,8 @@ public class UINavigationLink : MonoBehaviour
         SaveManager.SetActive(true);
         SaveManagement.LoadGame("2");
         PlayerNameInGame.text = MyCharacter.mylistChar[1].Name;
-        PlayerScoreInGame.text = "SCORE : " + MyCharacter.mylistChar[1].Score.ToString();
+        MyCharacter.mylistChar[1].StatScore = MyCharacter.mylistChar[1].Score;
+        PlayerScoreInGame.text = "SCORE : " + MyCharacter.mylistChar[1].StatScore.ToString();
         LoadSaveBoard.SetActive(false);
         MainMenuPanel.SetActive(false);
         PreGameManager.SetActive(false);
@@ -184,18 +185,18 @@ public class UINavigationLink : MonoBehaviour
     {
         if (!ScoreBoard.activeInHierarchy)
         {
-            if(!string.IsNullOrEmpty(MyCharacter.mylistChar[0].Name))
+            if (!string.IsNullOrEmpty(MyCharacter.mylistChar[0].Name))
             {
                 PlayerNameOneInScoreBoard.text = MyCharacter.mylistChar[0].Name;
                 PlayerScoreOneInScoreBoard.text = MyCharacter.mylistChar[0].Score.ToString();
-                
+
             }
-            if(!string.IsNullOrEmpty(MyCharacter.mylistChar[1].Name))
+            if (!string.IsNullOrEmpty(MyCharacter.mylistChar[1].Name))
             {
                 PlayerNameTwoInScoreBoard.text = MyCharacter.mylistChar[1].Name;
                 PlayerScoreTwoInScoreBoard.text = MyCharacter.mylistChar[1].Score.ToString();
             }
-            
+
             ScoreBoard.SetActive(true);
         }
     }
@@ -211,13 +212,13 @@ public class UINavigationLink : MonoBehaviour
 
     public void QuitBtnAction()
     {
-        #if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-        #else
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
             Application.Quit();
-        #endif
-            }
- 
+#endif
+    }
+
 
     //----------------------------------------------------------------------------
 
@@ -237,7 +238,7 @@ public class UINavigationLink : MonoBehaviour
 
 
     // In Game & Pause Game
- 
+
 
     // Pause Game
     public void ResumeGame()
@@ -253,19 +254,26 @@ public class UINavigationLink : MonoBehaviour
     {
         if (GamePanel.activeInHierarchy && PauseBox.activeInHierarchy)
         {
-            if(PlayerNameInGame.text == MyCharacter.mylistChar[0].Name)
+            if (PlayerNameInGame.text == MyCharacter.mylistChar[0].Name)
             {
                 preGameManagement.CheckCharacter(0);
-            } else if(PlayerNameInGame.text == MyCharacter.mylistChar[1].Name)
+                PauseBox.SetActive(false);
+                GamePanel.SetActive(false);
+                GManager.SetActive(false);
+                PreGameManager.SetActive(false);
+                PreGameManager.SetActive(true);
+                PreGamePanel.SetActive(true);
+            }
+            else if (PlayerNameInGame.text == MyCharacter.mylistChar[1].Name)
             {
                 preGameManagement.CheckCharacter(1);
+                PauseBox.SetActive(false);
+                GamePanel.SetActive(false);
+                GManager.SetActive(false);
+                PreGameManager.SetActive(false);
+                PreGameManager.SetActive(true);
+                PreGamePanel.SetActive(true);
             }
-            PauseBox.SetActive(false);
-            GamePanel.SetActive(false);
-            GManager.SetActive(false);
-            PreGameManager.SetActive(false);
-            PreGameManager.SetActive(true);
-            PreGamePanel.SetActive(true);
         }
     }
 
@@ -273,22 +281,32 @@ public class UINavigationLink : MonoBehaviour
     {
         if (GamePanel.activeInHierarchy && PauseBox.activeInHierarchy)
         {
-            SaveManager.SetActive(false);
-            SaveManager.SetActive(true);
-            if(NamePlayerInGame.text == MyCharacter.mylistChar[0].Name)
+            if (NamePlayerInGame.text == MyCharacter.mylistChar[0].Name)
             {
-                PlayerScoreInGame.text = MyCharacter.mylistChar[0].Score.ToString();
+                SaveManager.SetActive(false);
+                SaveManager.SetActive(true);
+                PlayerScoreInGame.text = MyCharacter.mylistChar[0].StatScore.ToString();
+                MyCharacter.mylistChar[0].Score = MyCharacter.mylistChar[0].StatScore;
                 SaveManagement.SaveGame("1");
-            } else if(NamePlayerInGame.text == MyCharacter.mylistChar[1].Name)
-            {
-                PlayerScoreInGame.text = MyCharacter.mylistChar[0].Score.ToString();
-                SaveManagement.SaveGame("2");
+                PauseBox.SetActive(false);
+                GamePanel.SetActive(false);
+                GManager.SetActive(false);
+                UIGManager.SetActive(false);
+                MainMenuPanel.SetActive(true);
             }
-            PauseBox.SetActive(false);
-            GamePanel.SetActive(false);
-            GManager.SetActive(false);
-            UIGManager.SetActive(false);
-            MainMenuPanel.SetActive(true);
+            else if (NamePlayerInGame.text == MyCharacter.mylistChar[1].Name)
+            {
+                SaveManager.SetActive(false);
+                SaveManager.SetActive(true);
+                PlayerScoreInGame.text = MyCharacter.mylistChar[0].StatScore.ToString();
+                MyCharacter.mylistChar[1].Score = MyCharacter.mylistChar[1].StatScore;
+                SaveManagement.SaveGame("2");
+                PauseBox.SetActive(false);
+                GamePanel.SetActive(false);
+                GManager.SetActive(false);
+                UIGManager.SetActive(false);
+                MainMenuPanel.SetActive(true);
+            }
         }
     }
 
@@ -332,17 +350,26 @@ public class UINavigationLink : MonoBehaviour
         SaveManager.SetActive(true);
         if (NamePlayerInGame.text == MyCharacter.mylistChar[0].Name)
         {
+            PlayerScoreInGame.text = MyCharacter.mylistChar[0].StatScore.ToString();
+            MyCharacter.mylistChar[0].Score = MyCharacter.mylistChar[0].StatScore;
             SaveManagement.SaveGame("1");
+            EndGamePanel.SetActive(false);
+            UIGManager.SetActive(false);
+            GManager.SetActive(false);
+            MainMenuPanel.SetActive(true);
         }
         else if (NamePlayerInGame.text == MyCharacter.mylistChar[1].Name)
         {
+            PlayerScoreInGame.text = MyCharacter.mylistChar[0].StatScore.ToString();
+            MyCharacter.mylistChar[1].Score = MyCharacter.mylistChar[1].StatScore;
             SaveManagement.SaveGame("2");
+            EndGamePanel.SetActive(false);
+            UIGManager.SetActive(false);
+            GManager.SetActive(false);
+            MainMenuPanel.SetActive(true);
         }
-        EndGamePanel.SetActive(false);
-        UIGManager.SetActive(false);
-        GManager .SetActive(false);
-        MainMenuPanel.SetActive(true);
-    }
 
+
+    }
 
 }

@@ -26,12 +26,12 @@ public class SaveManagement : MonoBehaviour
         if (slotName == "1")
         {
             myData.nameData = MyCharacter.mylistChar[0].Name;
-            myData.scoreData = MyCharacter.mylistChar[0].Score;
+            myData.scoreData = MyCharacter.mylistChar[0].StatScore;
         }
         else if (slotName == "2")
         {
             myData.nameData = MyCharacter.mylistChar[1].Name;
-            myData.scoreData = MyCharacter.mylistChar[1].Score;
+            myData.scoreData = MyCharacter.mylistChar[1].StatScore;
         }
 
         // 2. Convertir la struct en texte JSON et sauvegarder dans le slot
@@ -59,11 +59,13 @@ public class SaveManagement : MonoBehaviour
         {
             MyCharacter.mylistChar[0].Name = myData.nameData;
             MyCharacter.mylistChar[0].Score = myData.scoreData;
+            myData.scoreData = MyCharacter.mylistChar[0].StatScore;
         }
         else if (slotName == "2")
         {
             MyCharacter.mylistChar[1].Name = myData.nameData;
             MyCharacter.mylistChar[1].Score = myData.scoreData;
+            myData.scoreData = MyCharacter.mylistChar[1].StatScore;
         }
 
         Debug.Log($"Partie chargée depuis {slotName} pour le joueur {myData.nameData}");

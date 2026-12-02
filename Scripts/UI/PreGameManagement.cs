@@ -22,17 +22,14 @@ public class PreGameManagement : MonoBehaviour
 
     public void CheckCharacter(int indicator)
     {
-        int retreatone = MyCharacter.mylistChar[0].Score - MyCharacter.mylistChar[0].Score;
-        int retreattwo = MyCharacter.mylistChar[1].Score - MyCharacter.mylistChar[1].Score;
-
         if (indicator == 0)
         {
             PlayerNameInG.text = MyCharacter.mylistChar[0].Name;
-            PlayerScoreInG.text = "SCORE : " + retreatone.ToString();
+            MyCharacter.mylistChar[0].StatScore = 0;
         } else if (indicator == 1)
         {
             PlayerNameInG.text = MyCharacter.mylistChar[1].Name;
-            PlayerScoreInG.text = "SCORE : " + retreattwo.ToString();
+            MyCharacter.mylistChar[1].StatScore = 0;
         }
     }
 
