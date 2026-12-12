@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 // Joystick virtuel flottant : il apparaît là où le pouce touche la moitié basse de l'écran.
+// Fonctionne au doigt sur téléphone et à la souris dans l'éditeur (écran tactile en priorité, sinon souris).
+// Les visuels (fond + poignée) sont optionnels : ce sont des Images dans un Canvas en Screen Space - Overlay.
 public class VirtualJoystick : MonoBehaviour
 {
     [Header("Réglages")]
@@ -12,6 +15,10 @@ public class VirtualJoystick : MonoBehaviour
     [Header("Visuels (optionnels)")]
     [SerializeField] private RectTransform background;
     [SerializeField] private RectTransform handle;
+
+    [Header("Au repos (quand personne ne touche l'écran)")]
+    [SerializeField] private bool showWhenIdle = true;                        // montre le joystick pour que le joueur sache où toucher
+    [SerializeField] private Vector2 idleScreenPosition = new Vector2(0.5f, 0.22f);   // position en part de l'écran (0,0 = bas gauche ; 1,1 = haut droite)
 
     private bool isActive;
     private Vector2 origin;
@@ -28,9 +35,20 @@ public class VirtualJoystick : MonoBehaviour
         get { return isActive; }
     }
 
-    private void Start()
+    private void OnEnable()
+    {
+        Stop();
+    }
+
+    // Le jeu s'arrête (retour au menu) : on cache le joystick, sinon il resterait affiché sur les menus.
+    private void OnDisable()
     {
         ShowVisuals(false);
+    }
+
+    private void Start()
+    {
+        Stop();
     }
 
     private void Update()
@@ -68,7 +86,7 @@ public class VirtualJoystick : MonoBehaviour
         {
             bool inActiveArea = pointerPosition.y <= Screen.height * activeAreaHeight;
 
-            if (justPressed && inActiveArea)
+            if (justPressed && inActiveArea && !IsPointerOverUI())
             {
                 isActive = true;
                 origin = pointerPosition;
@@ -86,6 +104,18 @@ public class VirtualJoystick : MonoBehaviour
 
             UpdateDirection(pointerPosition);
         }
+    }
+
+    // Vrai si le doigt (ou la souris) est sur un élément d'UI, comme le bouton pause :
+    // dans ce cas, le joystick ne s'active pas et laisse le bouton recevoir le clic.
+    private bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null)
+        {
+            return false;
+        }
+
+        return EventSystem.current.IsPointerOverGameObject();
     }
 
     private void UpdateDirection(Vector2 pointerPosition)
@@ -128,7 +158,28 @@ public class VirtualJoystick : MonoBehaviour
     {
         isActive = false;
         direction = Vector2.zero;
-        ShowVisuals(false);
+
+        if (showWhenIdle)
+        {
+            // Au repos, le joystick reste affiché à sa place de départ, poignée au centre.
+            Vector2 idlePosition = new Vector2(Screen.width * idleScreenPosition.x, Screen.height * idleScreenPosition.y);
+
+            if (background != null)
+            {
+                background.position = idlePosition;
+            }
+
+            if (handle != null)
+            {
+                handle.position = idlePosition;
+            }
+
+            ShowVisuals(true);
+        }
+        else
+        {
+            ShowVisuals(false);
+        }
     }
 
     private void ShowVisuals(bool visible)

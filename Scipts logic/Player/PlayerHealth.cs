@@ -1,12 +1,17 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // Points de vie du joueur et invincibilité temporaire après un coup.
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
-    [SerializeField] private float invincibilityDuration = 1.5f;
+    [SerializeField] private float invincibilityDuration = 1f;
     [SerializeField] private float blinkInterval = 0.1f;
     [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Header("Liens avec l'UI (à remplir dans l'Inspector)")]
+    // Envoie une valeur entre 0 et 1. Exemple : glisser le Slider et choisir Slider > value (Dynamic float).
+    [SerializeField] private UnityEvent<float> onHealthRatio;
 
     private int currentHealth;
     private float invincibilityTimer;
@@ -52,6 +57,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         GameEvents.RaiseHealthChanged(currentHealth, maxHealth);
+        onHealthRatio?.Invoke((float)currentHealth / maxHealth);
     }
 
     private void Update()
@@ -92,6 +98,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         GameEvents.RaiseHealthChanged(currentHealth, maxHealth);
+        onHealthRatio?.Invoke((float)currentHealth / maxHealth);
         GameEvents.RaisePlayerHit(transform.position);
 
         if (IsDead)

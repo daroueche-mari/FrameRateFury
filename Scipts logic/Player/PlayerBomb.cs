@@ -1,6 +1,10 @@
 using UnityEngine;
 
-// La bombe
+// La bombe (attaque spéciale du joueur).
+// Elle monte, puis explose quand elle touche un ennemi, quand son délai est écoulé
+// ou quand elle sort par le haut de l'écran.
+// L'explosion blesse tous les ennemis dans un rayon et efface les balles ennemies autour.
+// Il n'y a qu'une seule bombe : on réutilise toujours le même objet (on l'active / désactive).
 public class PlayerBomb : MonoBehaviour
 {
     [SerializeField] private float speed = 4f;
