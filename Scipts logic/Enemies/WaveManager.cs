@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // Vagues infinies : chaque vague fait apparaître plus d'ennemis, choisis au hasard selon des poids.
 // Une vague est finie quand tous ses ennemis sont apparus et qu'il n'en reste plus à l'écran.
@@ -18,6 +19,10 @@ public class WaveManager : MonoBehaviour
     {
         get { return currentWave; }
     }
+
+    [Header("Liens avec l'UI (à remplir dans l'Inspector)")]
+    [SerializeField] private string wavePrefix = "VAGUE : ";
+    [SerializeField] private UnityEvent<string> onWaveText;
 
     private bool paused;   // true pendant le combat contre le boss
 
@@ -82,6 +87,7 @@ public class WaveManager : MonoBehaviour
         waitingForNextWave = false;
 
         GameEvents.RaiseWaveChanged(currentWave);
+        onWaveText?.Invoke(wavePrefix + currentWave.ToString());
     }
 
     private void EndWave()

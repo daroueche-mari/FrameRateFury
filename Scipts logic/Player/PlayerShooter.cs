@@ -8,6 +8,7 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] private Vector2 muzzleOffset = new Vector2(0f, 0.5f);
 
     private float fireTimer;
+    private bool warningShown;
 
     // Nouvelle partie : premier tir immédiat.
     private void OnEnable()
@@ -28,6 +29,18 @@ public class PlayerShooter : MonoBehaviour
         if (fireTimer <= 0f)
         {
             fireTimer = fireInterval;
+
+            // Sécurité : si l'objet Managers (qui porte SpawnService) n'est pas allumé,
+            // on ne tire pas, au lieu d'afficher une erreur à chaque image.
+            if (SpawnService.Instance == null)
+            {
+                if (!warningShown)
+                {
+                    Debug.LogWarning("PlayerShooter : SpawnService introuvable. L'objet Managers est-il bien coché dans GameRoot ?");
+                    warningShown = true;
+                }
+                return;
+            }
 
             Vector2 origin = (Vector2)transform.position + muzzleOffset;
             SpawnService.Instance.Projectiles.Spawn(projectile, origin, Vector2.up, true);

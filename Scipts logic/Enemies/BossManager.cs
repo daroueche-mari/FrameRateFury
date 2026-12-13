@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Fait apparaître le boss tous les 10 000 points.
 // Pendant le combat contre le boss, les vagues normales sont mises en pause.
@@ -8,6 +9,11 @@ public class BossManager : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private int pointsPerBoss = 10000;
     [SerializeField] private bool pauseWavesDuringBoss = true;
+
+    [Header("Test : faire apparaître le boss tout de suite")]
+    // Touche B au clavier (dans l'éditeur) ou bouton du HUD relié à SpawnBossNow().
+    // À décocher pour la version rendue si vous ne voulez pas de triche.
+    [SerializeField] private bool allowDebugSpawn = true;
 
     private int nextBossScore;
     private bool bossAlive;
@@ -26,6 +32,49 @@ public class BossManager : MonoBehaviour
     {
         GameEvents.ScoreChanged -= OnScoreChanged;
         GameEvents.BossDefeated -= OnBossDefeated;
+    }
+
+    private void Update()
+    {
+        if (!allowDebugSpawn || Keyboard.current == null)
+        {
+            return;
+        }
+
+        if (Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            SpawnBossNow();
+        }
+    }
+
+    // Public : à relier au On Click d'un bouton du HUD (ou appelé par UINavigationLink).
+    public void SpawnBossNow()
+    {
+        if (!allowDebugSpawn || bossAlive)
+        {
+            return;
+        }
+
+        // Pas de boss pendant la pause ou après le Game Over.
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        {
+            return;
+        }
+
+        // Le boss suivant arrivera quand même au prochain palier de 10 000 points.
+        int score = 0;
+        if (ScoreManager.Instance != null)
+        {
+            score = ScoreManager.Instance.Score;
+        }
+        nextBossScore = (score / pointsPerBoss + 1) * pointsPerBoss;
+
+        SpawnBoss();
     }
 
     private void OnScoreChanged(int score)

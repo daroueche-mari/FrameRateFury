@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // Garde le score de la partie et le meilleur score (sauvegardé sur l'appareil).
 public class ScoreManager : MonoBehaviour
@@ -6,6 +7,11 @@ public class ScoreManager : MonoBehaviour
     public const string BestScoreKey = "BestScore";
 
     public static ScoreManager Instance { get; private set; }
+
+    [Header("Liens avec l'UI (à remplir dans l'Inspector)")]
+    [SerializeField] private string scorePrefix = "SCORE : ";
+    // Exemple : glisser le texte du score et choisir TextMeshProUGUI > text (en haut de la liste, "Dynamic string").
+    [SerializeField] private UnityEvent<string> onScoreText;
 
     private int score;
     private int bestScore;
@@ -31,6 +37,7 @@ public class ScoreManager : MonoBehaviour
     {
         score = 0;
         GameEvents.RaiseScoreChanged(score);
+        UpdateScoreText();
     }
 
     private void OnDestroy()
@@ -45,6 +52,12 @@ public class ScoreManager : MonoBehaviour
     {
         score += amount;
         GameEvents.RaiseScoreChanged(score);
+        UpdateScoreText();
+    }
+
+    private void UpdateScoreText()
+    {
+        onScoreText?.Invoke(scorePrefix + score.ToString());
     }
 
     public void SaveBestScore()
